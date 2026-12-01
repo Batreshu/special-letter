@@ -313,7 +313,7 @@ function updateAndDraw(now) {
 
   ctx.fillStyle = '#050508';
   ctx.fillRect(0, 0, W, H);
-  ctx.font = bold ${Math.floor(CH * 0.92)}px "Cascadia Mono", "Consolas", "Courier New", monospace;
+  ctx.font = `bold ${Math.floor(CH * 0.92)}px "Cascadia Mono", "Consolas", "Courier New", monospace`;
 
   // Draw twinkling stars
   stars.forEach(s => {
@@ -350,7 +350,7 @@ function updateAndDraw(now) {
       e.life -= e.decay * dt;
       if (e.life > 0) {
         const ch = e.life > 0.6 ? '*' : (e.life > 0.3 ? '+' : '.');
-        const col = e.life > 0.5 ? rgba(255, 160, 40, ${e.life}) : rgba(255, 60, 30, ${e.life});
+        const col = e.life > 0.5 ? 'rgba(255, 160, 40, ${e.life})': 'rgba(255, 60, 30, ${e.life})';
         drawChar(ch, Math.round(e.x), Math.round(e.y), col);
       }
     });
@@ -384,7 +384,7 @@ function updateAndDraw(now) {
         e.y = ROWS * (0.6 + Math.random() * 0.35);
         e.life = 0.8;
       }
-      drawChar('.', Math.round(e.x), Math.round(e.y), rgba(255, 120, 140, ${(e.life * 0.45).toFixed(2)}));
+      drawChar('.', Math.round(e.x), Math.round(e.y), 'rgba(255, 120, 140, ${(e.life * 0.45).toFixed(2)})');
     });
 
     // Converge particles into glowing rose
@@ -398,15 +398,15 @@ function updateAndDraw(now) {
       if (formProgress < 0.45) {
         color = '#ff9e00';
       } else if (p.type === 'core') {
-        color = rgb(${Math.floor(255 * pulse)}, ${Math.floor(110 + shimmer * 80)}, ${Math.floor(150 + shimmer * 80)});
+        color = 'rgb(${Math.floor(255 * pulse)}', '${Math.floor(110 + shimmer * 80)}', '${Math.floor(150 + shimmer * 80)})';
       } else if (p.type === 'petal') {
         const r = Math.min(255, Math.floor(235 * pulse + shimmer * 40));
         const g = Math.max(20, Math.floor(35 + (1 - p.dist) * 45 + shimmer * 25));
         const b = Math.max(55, Math.floor(85 + (1 - p.dist) * 55 + shimmer * 30));
-        color = rgb(${r}, ${g}, ${b});
+        color = 'rgb(${r}, ${g}, ${b})';
       } else if (p.type === 'stem' || p.type === 'leaf') {
         const g = Math.floor(175 * pulse + shimmer * 45);
-        color = rgb(45, ${g}, 85);
+        color = 'rgb(45, ${g}, 85)';
       }
 
       drawChar(p.char, Math.round(p.x), Math.round(p.y), color);
@@ -419,7 +419,7 @@ function updateAndDraw(now) {
       const startCol = Math.floor((COLS - msg.length) / 2);
       const msgRow = Math.min(ROWS - 2, Math.floor(ROWS * 0.88));
       for (let i = 0; i < msg.length; i++) {
-        drawChar(msg[i], startCol + i, msgRow, rgba(255, 210, 220, ${msgAlpha.toFixed(2)}));
+        drawChar(msg[i], startCol + i, msgRow, 'rgba(255, 210, 220, ${msgAlpha.toFixed(2)})');
       }
     }
   }
