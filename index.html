@@ -292,7 +292,7 @@ function drawEnvelope(openProgress, burnProgress) {
         ch = fireChars[Math.floor(Math.random() * fireChars.length)];
         if (distToBurn > 0.3) {
           color = '#fff3b0'; // white-yellow hot tip
-        } else if (distToBurn > -0.😎 {
+        } else if (distToBurn > -0.8) {
           color = '#ff7b00'; // bright orange flame
         } else {
           color = '#d00000'; // deep red ember
@@ -320,7 +320,7 @@ function updateAndDraw(now) {
     const alpha = 0.2 + 0.55 * (0.5 + 0.5 * Math.sin(stateTime * s.speed + s.phase));
     const col = Math.floor(s.x * COLS);
     const row = Math.floor(s.y * ROWS);
-    drawChar(s.char, col, row, rgba(210, 220, 255, ${alpha.toFixed(2)}));
+    drawChar(s.char, col, row, 'rgba(210, 220, 255, ${alpha.toFixed(2)})');
   });
 
   if (state === 'IDLE') {
